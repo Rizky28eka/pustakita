@@ -1,33 +1,96 @@
-### Flutter Libraries Utilized
+<div align="right">
 
-Here are the Flutter libraries that are utilized in this project:
+**English** · [Bahasa Indonesia](README.id.md)
 
-- **cupertino_icons:** This library provides icons that match the iOS design, allowing you to make your app look consistent with the iOS platform.
+</div>
 
-- **font_awesome_flutter:** This library offers icons from Font Awesome, a popular icon collection that can be used for various purposes. You can easily add these icons to your app and customize their color, size, and rotation.
+# Pustakita: book browser on the Google Books API
 
-- **google_fonts:** This library enables you to use fonts from Google Fonts, a free service that offers hundreds of high-quality fonts. You can download and apply these fonts dynamically without adding font assets to your app.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
+[![BLoC](https://img.shields.io/badge/BLoC-1E88E5?style=flat-square)](#tech-stack)
+[![Hive](https://img.shields.io/badge/Hive-FFA000?style=flat-square)](#tech-stack)
 
-- **go_router:** Go Router is a Flutter router that supports URL-based navigation, parameter passing, page transitions, and nested routing. It also provides features like deep linking, redirection, and guarding.
+Pustakita browses books from the Google Books API. The home page shows featured and newest books, each book opens with details, a preview link and similar books, and search finds titles. Results are cached in Hive.
 
-- **equatable:** Equatable helps you create classes that can be compared easily based on their properties. It's useful for optimizing your app's performance by avoiding unnecessary state updates.
+**Product form:** a mobile app for Android and iOS that talks to a public API. It is a learning project.
 
-- **dartz:** Dartz provides functional data structures and algebraic types for Flutter and Dart. It helps you write more expressive, safe, and testable code.
+## Table of contents
 
-- **dio:** Dio is an HTTP client for Flutter and Dart that supports various features like interceptors, global configuration, form data, multipart requests, request cancellation, and more.
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
 
-- **flutter_bloc:** Flutter Bloc is an implementation of the BLoC (Business Logic Component) architecture pattern for Flutter and Dart. It helps you separate business logic from presentation using streams and sinks.
+## Background
 
-- **get_it:** Get It is a simple service locator for Flutter and Dart that allows you to access objects from anywhere in your app without passing through constructors or context. It also supports dependency injection and lazy loading.
+This project practises clean architecture in Flutter, with entities, use cases, repositories and remote and local data sources, on top of a simple book catalogue. Cubits drive each list and get_it wires the layers.
 
-- **url_launcher:** Url Launcher lets you open URLs in a web browser, email, phone, or other apps from your Flutter app. It also supports special URL schemes like sms, tel, mailto, and more.
+## Features
 
-- **carousel_slider:** Carousel Slider provides a slider widget that can display multiple items horizontally or vertically with swipe animations. You can control the slider's behavior with parameters like auto-play, infinite scrolling, reverse, and more.
+**Books**
+- Splash screen.
+- Featured books carousel and newest books list.
+- Book detail with rating, preview link and similar books.
+- Search by title.
 
-- **fancy_shimmer_image:** Fancy Shimmer Image provides an image widget that displays a shimmer effect while the image is loading. The shimmer effect can be customized in terms of color, shape, duration, and direction.
+**Data**
+- Local cache in Hive, then the Google Books API.
+- Shimmer placeholders while images load.
 
-- **hive:** Hive is a lightweight and fast NoSQL database for Flutter and Dart that can run on various platforms like Android, iOS, web, desktop, and server. It supports features like encryption, compaction, lazy loading, batch operations, observables, and more.
+## Architecture
 
-- **hive_flutter:** Hive Flutter is an extension of the Hive library that provides useful Flutter widgets, including HiveBuilder, HiveListenableBox, HiveListenableList, HiveListenableMap, HiveListenableValue, and more.
+```mermaid
+flowchart LR
+    U["User"] --> S["Views<br/>go_router"]
+    S --> C["Cubits"]
+    C --> UC["Use cases"]
+    UC --> R["Repository"]
+    R --> L[("Hive cache")]
+    R --> A["Google Books API<br/>Dio"]
+```
 
-[Instagram Posted](https://www.instagram.com/p/CzGlaZWSo3N/)
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `>=3.1.3 <4.0.0`) |
+| State management | flutter_bloc (BLoC/Cubit) |
+| Navigation | go_router |
+| Dependency injection | get_it |
+| Network | dartz (Either for errors), Dio |
+| On-device storage | Hive |
+| Data models | Equatable |
+| Interface | Google Fonts, carousel_slider |
+
+## Testing
+
+No project tests yet. The only test is the counter test that `flutter create` generates, and it does not match this app.
+
+## Status
+
+A learning project. It needs network access for new results; there are no accounts or reading lists.
+
+## Getting started
+
+### Requirements
+
+- Flutter 3.13 or a later 3.x release (Dart SDK `>=3.1.3 <4.0.0`)
+
+### Run
+
+```bash
+git clone https://github.com/Rizky28eka/pustakita.git
+cd pustakita
+flutter pub get
+flutter run
+```
+
+## Author
+
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
